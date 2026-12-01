@@ -9,6 +9,7 @@ const cookieParser = require("cookie-parser");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const db = require("./db");
+const addMetrics = require("./utils/metrics");
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
 //  adding routes
+addMetrics(app);
 require("./routes")(app);
 
 app.on("ready", () => {
