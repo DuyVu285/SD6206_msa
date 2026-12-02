@@ -20,7 +20,8 @@ trap 'rm -f -- "$DOCKER_CONFIG/config.json"; rmdir -- "$DOCKER_CONFIG"' EXIT
 aws ecr get-login-password --region "$AWS_REGION" \
   | docker login --username AWS --password-stdin "$registry"
 
-for component in frontend backend; do
+# The frontend tag signals that both images for this release are ready.
+for component in backend frontend; do
   repository="$PROJECT_NAME/$component"
   image="$registry/$repository:$IMAGE_TAG"
 
