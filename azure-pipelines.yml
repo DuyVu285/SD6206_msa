@@ -12,7 +12,7 @@ resources:
   repositories:
     - repository: azureOps
       type: github
-      endpoint: sd6206-github
+      endpoint: github.com_DuyVu285
       name: DuyVu285/SD6206_azure_infrastructure
       ref: refs/heads/main
 
