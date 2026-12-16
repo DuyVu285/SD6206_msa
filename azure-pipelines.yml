@@ -63,6 +63,15 @@ stages:
                 - download: none
                 - checkout: azureOps
                   path: s/azure-ops
+                - task: KubectlInstaller@0
+                  displayName: Install kubectl
+                  inputs:
+                    kubectlVersion: latest
+                - task: KubeloginInstaller@0
+                  displayName: Install kubelogin for Microsoft Entra authentication
+                  inputs:
+                    kubeloginVersion: latest
+                    gitHubConnection: github.com_DuyVu285
                 - task: AzureCLI@2
                   displayName: Deploy the published release to AKS
                   inputs:
