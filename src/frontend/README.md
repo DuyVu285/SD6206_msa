@@ -1,27 +1,9 @@
-#### Snippet of frontend(ReactJS)`DockerFile`
+# Todo frontend
 
-You will find this `DockerFile` inside **frontend** directory. 
+React app for listing and creating todos. It calls the backend through `/api`.
 
-```bash
-# Create image based on the official Node image from dockerhub
-FROM node:10
-#Argument that is passed from docer-compose.yaml file
-ARG FRONT_END_PORT
-# Create app directory
-WORKDIR /usr/src/app
-#Echo the argument to check passed argument loaded here correctly
-RUN echo "Argument port is : $FRONT_END_PORT"
-# Copy dependency definitions
-COPY package.json /usr/src/app
-# Install dependecies
-RUN npm install
-# Get all the code needed to run the app
-COPY . /usr/src/app
-# Expose the port the app runs in
-EXPOSE ${FRONT_END_PORT}
-# Serve the app
-CMD ["npm", "start"]
-```
-##### Explanation of frontend(ReactJS) `DockerFile`
+- `Dockerfile` runs the React development server on port `3000` for local Compose.
+- `Dockerfile.release` runs the React test, builds the static files, and serves them with Nginx on port `8080`. Jenkins and Azure Pipelines build this image.
+- `nginx.default.conf` serves the app, forwards `/api` to `backend:3000`, and provides `/healthz` for the Kubernetes readiness probe.
 
-Frontend `DockerFile` is almost the same as Backend `DockerFile`.
+See the [local setup](../README.md) and the [repository README](../../README.md).
